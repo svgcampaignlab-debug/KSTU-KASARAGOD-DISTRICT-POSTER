@@ -217,6 +217,21 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
 @keyframes shim{60%,100%{transform:translateX(100%)}}
 .spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(11,42,138,.25);border-top-color:var(--navy);animation:rot .7s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
+.phup{display:flex;align-items:center;gap:16px;min-height:96px;padding:14px 56px 14px 14px;border:2px dashed #2b55e0;border-radius:18px;background:linear-gradient(135deg,#eef2ff,#f8faff);cursor:pointer;transition:.25s}
+.phup:hover{background:#e3e9ff;transform:translateY(-1px)}
+.phup:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+.inp.phup input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.phav{width:72px;height:72px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#3d63e0,var(--navy)) center/cover no-repeat;border:4px solid #fff;box-shadow:0 8px 18px rgba(11,42,138,.25);position:relative}
+.phav svg{width:32px;height:32px}
+.phav.has{animation:popIn .45s cubic-bezier(.3,1.5,.5,1) both}
+.phav:not(.has)::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(31,71,200,.35);animation:ring 1.8s ease-out infinite}
+.phup b{display:block;font-size:17px;line-height:1.3}
+.phup small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
+.fld.ok .phup{border-style:solid;border-color:#9ddbb1;background:linear-gradient(135deg,#ecfaf1,#f8fffa)}
+.fld.bad .phup{border-color:var(--red);background:#fff7f8}
+.tphoto{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid var(--yel);box-shadow:0 6px 14px rgba(0,0,0,.3);background:#fff}
+.athumb{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--line);vertical-align:middle;background:var(--soft)}
+td a.plink{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:700;text-decoration:none}
 .ferr{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fdecee;color:#a10f24;font-weight:700;font-size:14.5px}
 .lockcard{padding:40px 24px;text-align:center}
 .lockcard .lk{width:96px;height:96px;margin:0 auto 14px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(140deg,#ff6b7d,var(--red));color:#fff;box-shadow:0 18px 36px rgba(215,23,47,.35);animation:wob 3s ease-in-out infinite}
@@ -479,6 +494,7 @@ tbody tr:hover{background:#eef2ff}
           <li data-k="desig"><i>3</i>തസ്തിക</li>
           <li data-k="sub"><i>4</i>ഉപജില്ല</li>
           <li data-k="mobile"><i>5</i>മൊബൈൽ നമ്പർ</li>
+          <li data-k="photo"><i>6</i>ഫോട്ടോ</li>
         </ol>
         <div class="mini"><img id="sidePoster" alt=""></div>
       </aside>
@@ -532,6 +548,15 @@ tbody tr:hover{background:#eef2ff}
               <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
             <p class="hint" id="h-mobile"></p>
           </div>
+          <div class="fld" id="f-photo" style="--i:5">
+            <label for="photo">ഫോട്ടോ <small>Photo</small><span class="req">*</span></label>
+            <label class="inp phup" for="photo" id="phup">
+              <span class="phav" id="phav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+              <span><b id="phT">ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക</b><small id="phS">പോസ്റ്ററിൽ ഈ ഫോട്ടോ തന്നെ വരും · JPG / PNG</small></span>
+              <input type="file" id="photo" accept="image/*">
+              <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></label>
+            <p class="hint" id="h-photo">മുഖം വ്യക്തമായി കാണുന്ന ഫോട്ടോ തിരഞ്ഞെടുക്കുക</p>
+          </div>
           <button type="submit" class="btn yel submit" id="submitBtn"><span id="submitT">രജിസ്റ്റർ ചെയ്യുക</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <div class="ferr" id="ferr" role="alert" hidden></div>
         </form>
@@ -551,14 +576,14 @@ tbody tr:hover{background:#eef2ff}
       <h2>രജിസ്ട്രേഷൻ വിജയകരം!</h2>
       <p class="lead">KSTU കാസർകോട് ജില്ലാ സമ്മേളനത്തിലേക്ക് സ്വാഗതം 🎉</p>
       <div class="ticket">
-        <div class="top"><div><small>രജിസ്ട്രേഷൻ നമ്പർ</small><b id="tReg">KSD-0000</b></div><svg viewBox="0 0 128 128" width="46" height="46"><rect x="8" y="8" width="112" height="112" rx="34" fill="#0b2a8a" stroke="#ffd400" stroke-width="7"/><path d="M40 28v74" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M43 32c14-6 26 6 44-2v34c-18 8-30-4-44 2z" fill="#ffd400"/><path d="M43 50c14-6 26 6 44-2v16c-18 8-30-4-44 2z" fill="#d7172f"/></svg></div>
+        <div class="top"><div><small>രജിസ്ട്രേഷൻ നമ്പർ</small><b id="tReg">KSD-0000</b></div><img class="tphoto" id="tPhoto" alt="" hidden><svg id="tLogo" viewBox="0 0 128 128" width="46" height="46"><rect x="8" y="8" width="112" height="112" rx="34" fill="#0b2a8a" stroke="#ffd400" stroke-width="7"/><path d="M40 28v74" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M43 32c14-6 26 6 44-2v34c-18 8-30-4-44 2z" fill="#ffd400"/><path d="M43 50c14-6 26 6 44-2v16c-18 8-30-4-44 2z" fill="#d7172f"/></svg></div>
         <div class="cut"></div>
         <dl><dt>പേര്</dt><dd id="tName"></dd><dt>സ്കൂൾ</dt><dd id="tSchool"></dd><dt>തസ്തിക</dt><dd id="tDesig"></dd><dt>ഉപജില്ല</dt><dd id="tSub"></dd><dt>മൊബൈൽ</dt><dd id="tMob"></dd></dl>
       </div>
       <p class="dup" id="tDup" hidden>ഈ മൊബൈൽ നമ്പറിൽ നേരത്തെ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട് — പഴയ രജിസ്ട്രേഷൻ തന്നെ നിലനിൽക്കും.</p>
       <div class="redir">
         <div class="cring" id="cring"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="#e3e8f5" stroke-width="5"/><circle class="f" cx="28" cy="28" r="24" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round"/></svg><b id="cnum">5</b></div>
-        <p>നിങ്ങളുടെ പോസ്റ്റർ തയ്യാറാക്കുന്ന പേജിലേക്ക് പോകുന്നു…<small>പേര്, സ്കൂൾ, ഉപജില്ല എന്നിവ തനിയെ ചേർക്കും</small></p>
+        <p>നിങ്ങളുടെ പോസ്റ്റർ തയ്യാറാക്കുന്ന പേജിലേക്ക് പോകുന്നു…<small>പേര്, സ്കൂൾ, ഉപജില്ല, ഫോട്ടോ എന്നിവ തനിയെ ചേർക്കും</small></p>
       </div>
     </div>
   </section>
@@ -612,7 +637,7 @@ tbody tr:hover{background:#eef2ff}
       <div class="subgrid" id="subGrid"></div>
       <div class="tblhead"><h3>രജിസ്റ്റർ ചെയ്തവർ</h3><input class="search" id="aSearch" type="search" placeholder="പേര് / സ്കൂൾ / നമ്പർ തിരയുക"></div>
       <div class="chips" id="aChips"></div>
-      <div class="card tbl"><table><thead><tr><th>#</th><th>REG NO</th><th>FULL NAME</th><th>SCHOOL NAME</th><th>DESIGNATION</th><th>SUB DISTRICT</th><th>MOBILE</th><th>TIME</th></tr></thead><tbody id="aRows"></tbody></table></div>
+      <div class="card tbl"><table><thead><tr><th>#</th><th>REG NO</th><th>FULL NAME</th><th>SCHOOL NAME</th><th>DESIGNATION</th><th>SUB DISTRICT</th><th>MOBILE</th><th>PHOTO</th><th>TIME</th></tr></thead><tbody id="aRows"></tbody></table></div>
       <div class="empty" id="aEmpty" hidden>രജിസ്ട്രേഷനുകൾ ഒന്നുമില്ല</div>
     </div>
     <div class="empty" id="adminLocked">അഡ്മിൻ ഭാഗം കാണാൻ പാസ്‌വേഡ് നൽകുക. <br><br><button class="btn pri" id="openLogin" type="button" style="--c:#d7172f">🔐 ലോഗിൻ</button></div>
@@ -664,7 +689,7 @@ tbody tr:hover{background:#eef2ff}
 /* =====================================================================
    SETTINGS — paste your Google Apps Script Web App URL below (ends /exec)
    ===================================================================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxU_0pceXdFjFdqTq9uCBppgoWiX4-EkmwixTuLtPV8aCQ9PA0t51HnF9IEoMUXTfzZ/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyeugVqKEqX6xCNSp8rZIZsFrIMwsnjRDeBVruz9KdHf6O8ICWFtOMxQaPjMVUm8onK/exec';
 const SHEET_URL  = 'https://docs.google.com/spreadsheets/d/1IVPMmwbjv4WBQTw9orTXdQ6mXruviJ0fX2W49eyMua0/edit';
 const ADMIN_PIN  = '1258';
 /* ===================================================================== */
@@ -726,7 +751,7 @@ const API={
       const regNo='KSD-'+String(rows.length+1).padStart(4,'0');
       const t=new Date(),p=n=>String(n).padStart(2,'0');
       const time=`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours()%12||12)}:${p(t.getMinutes())} ${t.getHours()<12?'AM':'PM'}`;
-      const row={time,regNo,name:d.name,school:d.school,designation:d.designation,sub:d.sub,mobile:d.mobile};
+      const row={time,regNo,name:d.name,school:d.school,designation:d.designation,sub:d.sub,mobile:d.mobile,photo:'(demo – not uploaded)'};
       rows.push(row);LS.set('kstu_demo_rows',rows);return {ok:true,...row};
     }
     return this.post({action:'register',...d});
@@ -834,7 +859,8 @@ const CHECKS={
   sub:()=>$('sub').value?'':'ഉപജില്ല തിരഞ്ഞെടുക്കുക',
   mobile:()=>{const v=$('mobile').value;return /^[6-9]\d{9}$/.test(v)?'':v.length===10?'ശരിയായ മൊബൈൽ നമ്പർ നൽകുക':'10 അക്ക മൊബൈൽ നമ്പർ നൽകുക'}
 };
-const HINT0={name:'ഉദാ: MUHAMMED ASHRAF K',school:'ഉദാ: GHSS KUMBLA',desig:'',other:'',sub:'',mobile:''};
+CHECKS.photo=()=>PHOTO?'':'ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക';
+const HINT0={name:'ഉദാ: MUHAMMED ASHRAF K',school:'ഉദാ: GHSS KUMBLA',desig:'',other:'',sub:'',mobile:'',photo:'മുഖം വ്യക്തമായി കാണുന്ന ഫോട്ടോ തിരഞ്ഞെടുക്കുക'};
 const touched=new Set();
 function validate(showAll){
   let firstBad=null,okCount=0;
@@ -850,7 +876,7 @@ function validate(showAll){
   updateProgress();return firstBad;
 }
 function updateProgress(){
-  const keys=['name','school','desig','sub','mobile'];let n=0;
+  const keys=['name','school','desig','sub','mobile','photo'];let n=0;
   keys.forEach(k=>{const good=!CHECKS[k]()&&(k!=='desig'||!CHECKS.other());if(good)n++;document.querySelector(`#steps li[data-k="${k}"]`).classList.toggle('ok',good)});
   $('progBar').style.width=(n/keys.length*100)+'%';
 }
@@ -858,26 +884,46 @@ function updateProgress(){
 ['desig','sub'].forEach(k=>$(k).addEventListener('change',()=>{touched.add(k);validate(false)}));
 $('desig').addEventListener('change',()=>{const o=$('desig').value==='OTHER';$('f-other').hidden=!o;if(o)setTimeout(()=>$('other').focus(),50);validate(false)});
 
+/* photo upload in form */
+let PHOTO=null;
+function resetPhotoField(){PHOTO=null;const a=$('phav');a.classList.remove('has');a.style.backgroundImage='';a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';$('phT').textContent='ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക';$('phS').textContent='പോസ്റ്ററിൽ ഈ ഫോട്ടോ തന്നെ വരും · JPG / PNG'}
+$('photo').addEventListener('change',e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  $('phT').textContent='ഫോട്ടോ തയ്യാറാക്കുന്നു…';
+  im.onload=()=>{
+    const m=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
+    PHOTO=c.toDataURL('image/jpeg',.88);URL.revokeObjectURL(url);
+    const a=$('phav');a.innerHTML='';a.style.backgroundImage=`url(${PHOTO})`;a.classList.remove('has');void a.offsetWidth;a.classList.add('has');
+    $('phT').textContent='✓ ഫോട്ടോ ചേർത്തു — മാറ്റാൻ ഇവിടെ അമർത്തുക';$('phS').textContent=f.name;
+    touched.add('photo');validate(false);
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);resetPhotoField();warnField('f-photo','h-photo','ഈ ഫോട്ടോ തുറക്കാനായില്ല — JPG / PNG ഫോട്ടോ തിരഞ്ഞെടുക്കുക')};
+  im.src=url;
+});
+
 let busy=false;
 $('regForm').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   ['name','school','other','mobile'].forEach(k=>$(k).value=$(k).value.trim().toUpperCase());
   const bad=validate(true);
-  if(bad){const el=$(bad==='desig'?'desig':bad);el.focus();$('f-'+bad).querySelector('.inp').classList.remove('shake');void el.offsetWidth;$('f-'+bad).querySelector('.inp').classList.add('shake');return}
+  if(bad){const el=$(bad==='desig'?'desig':bad);if(bad==='photo')$('f-photo').scrollIntoView({behavior:'smooth',block:'center'});else el.focus();$('f-'+bad).querySelector('.inp').classList.remove('shake');void el.offsetWidth;$('f-'+bad).querySelector('.inp').classList.add('shake');return}
   if(!REG_OPEN){applyStatus(false);return}
   const d={name:$('name').value.replace(/\s+/g,' ').trim(),school:$('school').value.replace(/\s+/g,' ').trim(),
-    designation:$('desig').value==='OTHER'?'OTHER ('+$('other').value.trim()+')':$('desig').value,sub:$('sub').value,mobile:$('mobile').value};
+    designation:$('desig').value==='OTHER'?'OTHER ('+$('other').value.trim()+')':$('desig').value,sub:$('sub').value,mobile:$('mobile').value,photo:PHOTO};
   busy=true;const btn=$('submitBtn');btn.disabled=true;$('ferr').hidden=true;
-  $('submitT').innerHTML='<span style="display:inline-flex;gap:10px;align-items:center"><span class="spin"></span>സമർപ്പിക്കുന്നു…</span>';
+  $('submitT').innerHTML='<span style="display:inline-flex;gap:10px;align-items:center"><span class="spin"></span>ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുന്നു…</span>';
   try{
     const r=await API.register(d);
     if(!r||!r.ok){
       if(r&&r.error==='closed'){applyStatus(false);toast('രജിസ്ട്രേഷൻ അവസാനിച്ചു',true)}
       else throw new Error(r&&r.error||'failed');
     }else{
-      const reg={regNo:r.regNo,name:r.name||d.name,school:r.school||d.school,designation:r.designation||d.designation,sub:r.sub||d.sub,mobile:d.mobile,duplicate:!!r.duplicate};
-      LS.set('kstu_reg',reg);window.__lastReg=reg;
-      $('regForm').reset();$('f-other').hidden=true;touched.clear();validate(false);
+      const reg={regNo:r.regNo,name:r.name||d.name,school:r.school||d.school,designation:r.designation||d.designation,sub:r.sub||d.sub,mobile:d.mobile,photoUrl:r.photo||'',duplicate:!!r.duplicate};
+      LS.set('kstu_reg',reg);window.__lastReg=reg;window.__photo=PHOTO;try{localStorage.setItem('kstu_photo',PHOTO)}catch(_){}
+      $('tPhoto').src=PHOTO;$('tPhoto').hidden=false;$('tLogo').style.display='none';
+      $('regForm').reset();resetPhotoField();$('f-other').hidden=true;touched.clear();validate(false);
       location.hash='#done';showDone(reg);
     }
   }catch(err){
@@ -963,8 +1009,11 @@ englishUpper($('pName'),RX.name,()=>toast(ENG_ONLY,true));
 englishUpper($('pSchool'),RX.school,()=>toast(ENG_ONLY,true));
 ['pName','pSchool'].forEach(k=>$(k).addEventListener('input',req));$('pSub').addEventListener('change',req);
 
+let appliedPhoto=null;
 function enterPoster(){
   const r=window.__lastReg||LS.get('kstu_reg',null);
+  let ph=window.__photo;if(!ph){try{ph=localStorage.getItem('kstu_photo')}catch(_){}}
+  if(ph&&ph!==appliedPhoto){appliedPhoto=ph;loadSrc(ph,true)}
   if(r&&$('pName').dataset.filled!==r.regNo){$('pName').value=r.name||'';$('pSchool').value=r.school||'';$('pSub').value=r.sub||'';$('pName').dataset.filled=r.regNo;$('pfrom').hidden=false}
   req();
 }
@@ -990,23 +1039,28 @@ function setZoom(z,px=WX+WW/2,py=WY+WH/2){const ns=base*Math.max(1,Math.min(4,z)
 function resetCrop(){base=cover();cs=base;ox=WX+WW/2;oy=WY+WH/2;$('czoom').value=1;clampC();creq()}
 function openCrop(){$('crop').hidden=false;creq();setTimeout(()=>$('cok').focus(),50)}
 const closeCrop=()=>{$('crop').hidden=true};
-$('file').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{const m=Math.min(1,2200/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c;rot=0;resetCrop();openCrop();e.target.value='';URL.revokeObjectURL(url)};
+function loadSrc(url,auto){
+  const im=new Image();
+  im.onload=()=>{const m=Math.min(1,2200/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    src=c;rot=0;resetCrop();
+    if(auto){applyCrop();$('cropT').textContent='നിങ്ങളുടെ ഫോട്ടോ ഫ്രെയിമിലേക്ക് ക്രമീകരിക്കുക';$('pmsg').textContent='✓ രജിസ്ട്രേഷനിലെ ഫോട്ടോ പോസ്റ്ററിൽ ചേർത്തു'}
+    else $('cropT').textContent='ഫോട്ടോ ക്രോപ്പ് ചെയ്യുക';
+    openCrop();if(url.startsWith('blob:'))URL.revokeObjectURL(url)};
   im.onerror=()=>{$('pmsg').textContent='ഈ ഫോട്ടോ തുറക്കാനായില്ല. മറ്റൊന്ന് ശ്രമിക്കുക.'};im.src=url;
-});
+}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;e.target.value='';loadSrc(URL.createObjectURL(f),false)});
 $('czoom').addEventListener('input',e=>setZoom(+e.target.value));
 $('crot').addEventListener('click',()=>{rot=(rot+1)%4;resetCrop()});
 $('ccancel').addEventListener('click',closeCrop);
 $('recrop').addEventListener('click',()=>{if(src)openCrop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('crop').hidden)closeCrop();if(!$('loginModal').hidden)closeLogin()}});
-$('cok').addEventListener('click',()=>{
+function applyCrop(){
   const OW=1000,OH=Math.round(OW/FA),f=OW/WW;const c=document.createElement('canvas');c.width=OW;c.height=OH;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,OW,OH);paintImg(x,f,WX,WY);pw=OW;ph=OH;pdata=x.getImageData(0,0,OW,OH).data;zoom=1;cx=.5;cy=.5;
   const th=$('thumb');th.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.8)})`;th.innerHTML='';
-  $('upT').textContent='ഫോട്ടോ മാറ്റുക';$('recropRow').hidden=false;$('upbox').classList.remove('pulse');closeCrop();req();
-  $('pmsg').textContent='✓ ഫോട്ടോ ചേർത്തു — ഇനി ഡൗൺലോഡ് ചെയ്യാം';
-});
+  $('upT').textContent='മറ്റൊരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക';$('recropRow').hidden=false;$('upbox').classList.remove('pulse');req();
+}
+$('cok').addEventListener('click',()=>{applyCrop();closeCrop();$('pmsg').textContent='✓ ഫോട്ടോ ഫ്രെയിമിൽ ചേർത്തു — ഇനി ഡൗൺലോഡ് ചെയ്യാം';$('dl').scrollIntoView({behavior:'smooth',block:'center'})});
 const pts=new Map();let g=null;
 const cp=e=>{const r=ccv.getBoundingClientRect();return [(e.clientX-r.left)*CW/r.width,(e.clientY-r.top)*CH/r.height]};
 function gStart(){const a=[...pts.values()];if(a.length===1)g={p:a[0],ox,oy};else if(a.length>=2){const m=[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2];g={m,dist:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),cs,ox,oy}}else g=null}
@@ -1084,10 +1138,12 @@ function renderAdmin(anim){
   $('aChips').innerHTML=[['ALL','എല്ലാം',ROWS.length,'#0b2a8a'],...SUBS.map((s,i)=>[s,s,bySub(s).length,SUB_COL[i]])].map(([k,l,n,c])=>`<button class="chip" style="--c:${c}" data-f="${k}" aria-pressed="${aFilter===k}">${l} <b>${n}</b></button>`).join('');
   renderTable();
 }
+function driveId(u){const m=String(u||'').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return m?m[1]:''}
+function photoCell(u){if(!u||!/^https?:/.test(u))return '—';const id=driveId(u);return `<a class="plink" href="${esc(u)}" target="_blank" rel="noopener">${id?`<img class="athumb" loading="lazy" src="https://drive.google.com/thumbnail?id=${id}&sz=w120" alt="" onerror="this.remove()">`:''}കാണുക</a>`}
 function renderTable(){
   const q=$('aSearch').value.trim().toUpperCase();
   const list=ROWS.filter(r=>(aFilter==='ALL'||r.sub===aFilter)&&(!q||[r.name,r.school,r.regNo,r.mobile,r.designation].join(' ').toUpperCase().includes(q)));
-  $('aRows').innerHTML=list.map((r,i)=>`<tr style="animation-delay:${Math.min(i,20)*25}ms"><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td class="sch">${esc(r.school)}</td><td>${esc(r.designation)}</td><td>${esc(r.sub)}</td><td>${esc(r.mobile)}</td><td>${esc(r.time)}</td></tr>`).join('');
+  $('aRows').innerHTML=list.map((r,i)=>`<tr style="animation-delay:${Math.min(i,20)*25}ms"><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td class="sch">${esc(r.school)}</td><td>${esc(r.designation)}</td><td>${esc(r.sub)}</td><td>${esc(r.mobile)}</td><td>${photoCell(r.photo)}</td><td>${esc(r.time)}</td></tr>`).join('');
   $('aEmpty').hidden=!!list.length;
 }
 $('aSearch').addEventListener('input',renderTable);
@@ -1111,16 +1167,18 @@ const LIB={
   xlsx:()=>window.XLSX?Promise.resolve():loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'),
   pdf:async()=>{if(!window.jspdf)await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');if(!(window.jspdf&&window.jspdf.jsPDF.API.autoTable))await loadScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js')}
 };
-const COLS=['SL NO','REG NO','FULL NAME','SCHOOL NAME','DESIGNATION','SUB DISTRICT','MOBILE','REGISTERED AT'];
+const COLS=['SL NO','REG NO','FULL NAME','SCHOOL NAME','DESIGNATION','SUB DISTRICT','MOBILE','REGISTERED AT','PHOTO LINK'];
+const PCOLS=COLS.slice(0,8);
 const TITLE='KSTU KASARAGOD DISTRICT CONFERENCE 2026';
-const aoa=list=>list.map((r,i)=>[i+1,r.regNo,r.name,r.school,r.designation,r.sub,r.mobile,r.time]);
+const aoa=list=>list.map((r,i)=>[i+1,r.regNo,r.name,r.school,r.designation,r.sub,r.mobile,r.time,r.photo||'']);
 const allSorted=()=>SUBS.flatMap(s=>bySub(s)).concat(ROWS.filter(r=>!SUBS.includes(r.sub)));
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()}`};
 async function exportExcel(sub){
   await LIB.xlsx();const wb=XLSX.utils.book_new();
   const add=(name,list)=>{
     const ws=XLSX.utils.aoa_to_sheet([[TITLE],[`SUB DISTRICT: ${name}    |    TOTAL: ${list.length}    |    DATE: ${stamp()}`],[],COLS,...aoa(list)]);
-    ws['!cols']=[6,12,30,42,16,16,14,22].map(w=>({wch:w}));ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:7}},{s:{r:1,c:0},e:{r:1,c:7}}];
+    ws['!cols']=[6,12,30,42,16,16,14,22,60].map(w=>({wch:w}));ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:8}},{s:{r:1,c:0},e:{r:1,c:8}}];
+    list.forEach((r,i)=>{const ref=XLSX.utils.encode_cell({r:4+i,c:8});if(ws[ref]&&/^https?:/.test(r.photo||''))ws[ref].l={Target:r.photo}});
     XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));
   };
   if(sub==='ALL'){
@@ -1139,7 +1197,7 @@ async function exportPdf(sub){
     doc.setFontSize(11);doc.setTextColor(255,212,0);doc.text(`SUB DISTRICT: ${label}`,30,46);doc.setTextColor(220,228,255);doc.text(`TOTAL: ${n}   |   ${stamp()}`,W-30,46,{align:'right'})};
   const table=(label,list)=>{
     if(!list.length){head(label,0);doc.setTextColor(100,110,140);doc.setFontSize(13);doc.text('No registrations yet.',30,100);return}
-    doc.autoTable({startY:80,head:[COLS],body:aoa(list),theme:'grid',margin:{top:80,left:24,right:24,bottom:34},
+    doc.autoTable({startY:80,head:[PCOLS],body:aoa(list).map(r=>r.slice(0,8)),theme:'grid',margin:{top:80,left:24,right:24,bottom:34},
       styles:{fontSize:9,cellPadding:5,textColor:[13,27,69],lineColor:[213,220,242],lineWidth:.5,overflow:'linebreak'},
       headStyles:{fillColor:[31,71,200],textColor:255,fontStyle:'bold',halign:'left'},alternateRowStyles:{fillColor:[242,245,253]},
       columnStyles:{0:{cellWidth:38,halign:'center'},1:{cellWidth:62},2:{cellWidth:150},3:{cellWidth:'auto'},4:{cellWidth:80},5:{cellWidth:92},6:{cellWidth:74},7:{cellWidth:100}},
