@@ -633,6 +633,7 @@ tbody tr:hover{background:#eef2ff}
         <div class="card totcard"><div><b id="totN">0</b><br><span>ആകെ രജിസ്ട്രേഷൻ</span></div>
           <div class="acts2"><button class="btn ghost sm" id="refreshBtn" type="button">⟳ പുതുക്കുക</button></div></div>
       </div>
+      <div class="demo" id="driveWarn" hidden style="background:#fdecee;border-color:#f6c6cd;color:#a10f24;margin-top:14px">⚠ Google Drive അനുമതി ഇതുവരെ നൽകിയിട്ടില്ല — രജിസ്ട്രേഷൻ തടസ്സമില്ലാതെ നടക്കുന്നു, ഫോട്ടോകൾ താൽക്കാലികമായി Sheet-ലെ "PhotoData" ടാബിൽ സൂക്ഷിക്കുന്നു. Apps Script-ൽ <b>authorize</b> Run ചെയ്ത് അനുമതി നൽകിയാൽ എല്ലാ ഫോട്ടോകളും Drive-ലേക്ക് മാറി ലിങ്കുകൾ Sheet-ൽ വരും.</div>
       <div class="loadbar" id="aload" hidden><i></i></div>
       <div class="subgrid" id="subGrid"></div>
       <div class="tblhead"><h3>രജിസ്റ്റർ ചെയ്തവർ</h3><input class="search" id="aSearch" type="search" placeholder="പേര് / സ്കൂൾ / നമ്പർ തിരയുക"></div>
@@ -689,7 +690,7 @@ tbody tr:hover{background:#eef2ff}
 /* =====================================================================
    SETTINGS — paste your Google Apps Script Web App URL below (ends /exec)
    ===================================================================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyPddHQx9xDZcZcKj6KvTU5mL6GHmZJS2JSiGAOeBi-GGZIkTUn8yoSttCEGdaSDMBK/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrc8tD0kSIf288qWazJPW7sJ1UP4Rj_V9fr6-erHjsEpKYkaeHrnrKks-qlbdOCAI6/exec';
 const SHEET_URL  = 'https://docs.google.com/spreadsheets/d/1IVPMmwbjv4WBQTw9orTXdQ6mXruviJ0fX2W49eyMua0/edit';
 const ADMIN_PIN  = '1258';
 /* ===================================================================== */
@@ -914,8 +915,8 @@ function updateProgress(){
 $('desig').addEventListener('change',()=>{const o=$('desig').value==='OTHER';$('f-other').hidden=!o;if(o)setTimeout(()=>$('other').focus(),50);validate(false)});
 
 /* photo upload in form */
-let PHOTO=null;
-function resetPhotoField(){PHOTO=null;const a=$('phav');a.classList.remove('has');a.style.backgroundImage='';a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';$('phT').textContent='ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക';$('phS').textContent='പോസ്റ്ററിൽ ഈ ഫോട്ടോ തന്നെ വരും · JPG / PNG'}
+let PHOTO=null,PHOTO_UP=null;
+function resetPhotoField(){PHOTO=null;PHOTO_UP=null;const a=$('phav');a.classList.remove('has');a.style.backgroundImage='';a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';$('phT').textContent='ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക';$('phS').textContent='പോസ്റ്ററിൽ ഈ ഫോട്ടോ തന്നെ വരും · JPG / PNG'}
 $('photo').addEventListener('change',e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   const url=URL.createObjectURL(f),im=new Image();
@@ -924,6 +925,7 @@ $('photo').addEventListener('change',e=>{
     const m=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
     PHOTO=c.toDataURL('image/jpeg',.88);URL.revokeObjectURL(url);
+    {const k=Math.min(1,1100/Math.max(c.width,c.height)),u=document.createElement('canvas');u.width=Math.round(c.width*k);u.height=Math.round(c.height*k);const ux=u.getContext('2d');ux.imageSmoothingQuality='high';ux.drawImage(c,0,0,u.width,u.height);PHOTO_UP=u.toDataURL('image/jpeg',.82)}
     const a=$('phav');a.innerHTML='';a.style.backgroundImage=`url(${PHOTO})`;a.classList.remove('has');void a.offsetWidth;a.classList.add('has');
     $('phT').textContent='✓ ഫോട്ടോ ചേർത്തു — മാറ്റാൻ ഇവിടെ അമർത്തുക';$('phS').textContent=f.name;
     touched.add('photo');validate(false);
@@ -940,7 +942,7 @@ $('regForm').addEventListener('submit',async e=>{
   if(bad){const el=$(bad==='desig'?'desig':bad);if(bad==='photo')$('f-photo').scrollIntoView({behavior:'smooth',block:'center'});else el.focus();$('f-'+bad).querySelector('.inp').classList.remove('shake');void el.offsetWidth;$('f-'+bad).querySelector('.inp').classList.add('shake');return}
   if(!REG_OPEN){applyStatus(false);return}
   const d={name:$('name').value.replace(/\s+/g,' ').trim(),school:$('school').value.replace(/\s+/g,' ').trim(),
-    designation:$('desig').value==='OTHER'?'OTHER ('+$('other').value.trim()+')':$('desig').value,sub:$('sub').value,mobile:$('mobile').value,photo:PHOTO};
+    designation:$('desig').value==='OTHER'?'OTHER ('+$('other').value.trim()+')':$('desig').value,sub:$('sub').value,mobile:$('mobile').value,photo:PHOTO_UP||PHOTO};
   busy=true;const btn=$('submitBtn');btn.disabled=true;$('ferr').hidden=true;
   $('submitT').innerHTML='<span style="display:inline-flex;gap:10px;align-items:center"><span class="spin"></span>ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുന്നു…</span>';
   try{
@@ -1163,7 +1165,7 @@ function enterAdmin(){
 async function loadRows(){
   $('aload').hidden=false;
   try{const r=await API.list();if(!r.ok){if(r.error==='auth'){SS.del('kstu_admin');enterAdmin();toast('പാസ്‌വേഡ് സെർവറിൽ സ്ഥിരീകരിക്കാനായില്ല',true);return}throw new Error(r.error)}
-    ROWS=(r.rows||[]).map(x=>({...x,sub:String(x.sub||'').toUpperCase()}));applyStatus(r.open);renderAdmin(true)}
+    ROWS=(r.rows||[]).map(x=>({...x,sub:String(x.sub||'').toUpperCase()}));$('driveWarn').hidden=r.driveOk!==false;applyStatus(r.open);renderAdmin(true)}
   catch(e){toast('ഡാറ്റ ലഭിച്ചില്ല: '+e.message,true)}
   finally{$('aload').hidden=true}
 }
@@ -1182,7 +1184,7 @@ function renderAdmin(anim){
   renderTable();
 }
 function driveId(u){const m=String(u||'').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return m?m[1]:''}
-function photoCell(u){if(!u||!/^https?:/.test(u))return '—';const id=driveId(u);return `<a class="plink" href="${esc(u)}" target="_blank" rel="noopener">${id?`<img class="athumb" loading="lazy" src="https://drive.google.com/thumbnail?id=${id}&sz=w120" alt="" onerror="this.remove()">`:''}കാണുക</a>`}
+function photoCell(u){if(/^PENDING/.test(u||''))return '<span title="Drive അനുമതി കിട്ടിയാൽ ലിങ്ക് വരും">⏳ പെൻഡിങ്</span>';if(!u||!/^https?:/.test(u))return '—';const id=driveId(u);return `<a class="plink" href="${esc(u)}" target="_blank" rel="noopener">${id?`<img class="athumb" loading="lazy" src="https://drive.google.com/thumbnail?id=${id}&sz=w120" alt="" onerror="this.remove()">`:''}കാണുക</a>`}
 function renderTable(){
   const q=$('aSearch').value.trim().toUpperCase();
   const list=ROWS.filter(r=>(aFilter==='ALL'||r.sub===aFilter)&&(!q||[r.name,r.school,r.regNo,r.mobile,r.designation].join(' ').toUpperCase().includes(q)));
