@@ -689,7 +689,7 @@ tbody tr:hover{background:#eef2ff}
 /* =====================================================================
    SETTINGS — paste your Google Apps Script Web App URL below (ends /exec)
    ===================================================================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxUk5PEAM-PnR_8gwJq_iqzmAeIaFUQ0B75yHQlz94uqSz9ywdLypJuCK9U1Er5FRWa/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyPddHQx9xDZcZcKj6KvTU5mL6GHmZJS2JSiGAOeBi-GGZIkTUn8yoSttCEGdaSDMBK/exec';
 const SHEET_URL  = 'https://docs.google.com/spreadsheets/d/1IVPMmwbjv4WBQTw9orTXdQ6mXruviJ0fX2W49eyMua0/edit';
 const ADMIN_PIN  = '1258';
 /* ===================================================================== */
@@ -730,9 +730,17 @@ setTimeout(()=>$('splash').classList.add('out'),5000);
 /* ---------- API (Google Apps Script) with demo fallback ---------- */
 const API={
   ok:/^https:\/\/script\.google(usercontent)?\.com\//.test(SCRIPT_URL),
-  async get(params){
-    const r=await fetch(SCRIPT_URL+'?'+new URLSearchParams({...params,_:Date.now()}),{method:'GET',redirect:'follow'});
-    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+  /* GET via JSONP (script tag) — works even when the browser blocks cross-site fetch */
+  get(params,timeout=20000){
+    return new Promise((res,rej)=>{
+      const cb='__kstu'+Date.now()+Math.floor(Math.random()*1e5),sc=document.createElement('script');
+      const done=()=>{clearTimeout(t);try{delete window[cb]}catch(_){window[cb]=undefined}sc.remove()};
+      const t=setTimeout(()=>{done();rej(new Error('UNREACHABLE'))},timeout);
+      window[cb]=d=>{done();res(d)};
+      sc.onerror=()=>{done();rej(new Error('UNREACHABLE'))};
+      sc.src=SCRIPT_URL+'?'+new URLSearchParams({...params,callback:cb,_:Date.now()});
+      document.head.appendChild(sc);
+    });
   },
   async post(body){
     const r=await fetch(SCRIPT_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
@@ -754,7 +762,27 @@ const API={
       const row={time,regNo,name:d.name,school:d.school,designation:d.designation,sub:d.sub,mobile:d.mobile,photo:'(demo – not uploaded)'};
       rows.push(row);LS.set('kstu_demo_rows',rows);return {ok:true,...row};
     }
-    return this.post({action:'register',...d});
+    const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+    // 1) check server + this mobile number before uploading the photo
+    let pre=null;
+    try{pre=await this.get({action:'check',mobile:d.mobile})}catch(_){}
+    if(pre&&pre.ok){
+      if(pre.found)return {ok:false,error:'duplicate',regNo:pre.regNo};
+      if(pre.open===false)return {ok:false,error:'closed'};
+    }
+    const body={action:'register',...d};
+    // 2) normal send
+    try{return await this.post(body)}catch(err){if(!pre||!pre.ok)throw new Error('UNREACHABLE')}
+    // 3) backup send (browser could not read the reply) — then confirm against the Sheet
+    try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})}catch(_){}
+    for(let i=0;i<14;i++){
+      await sleep(i<3?2000:3000);
+      try{const c=await this.get({action:'check',mobile:d.mobile});
+        if(c&&c.found)return {ok:true,regNo:c.regNo,name:d.name,school:d.school,designation:d.designation,sub:d.sub,photo:c.photo||''};
+        if(c&&c.lastError)return {ok:false,error:c.lastError};
+      }catch(_){}
+    }
+    throw new Error('NOTSAVED');
   },
   async list(){
     if(!this.ok)return {ok:true,open:LS.get('kstu_demo_open',true),rows:LS.get('kstu_demo_rows',[])};
@@ -808,6 +836,7 @@ function show(){
   if(id==='done'&&!window.__lastReg){location.replace('#home');return}
   if(id==='poster'&&!(window.__lastReg||LS.get('kstu_reg',null))){location.replace('#register');return}
   if(id!=='done')stopRedirect();
+  if(id!=='poster'&&!$('crop').hidden)$('crop').hidden=true;
   const back=cur&&ORDER.indexOf(id)<ORDER.indexOf(cur);
   document.querySelectorAll('.screen').forEach(s=>{const on=s.id==='s-'+id;s.classList.toggle('on',on);s.classList.toggle('backward',on&&back)});
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.s===id||((id==='done'||id==='poster')&&a.dataset.s==='register')));
@@ -934,10 +963,12 @@ $('regForm').addEventListener('submit',async e=>{
       location.hash='#done';showDone(reg);
     }
   }catch(err){
-    const net=err instanceof TypeError||/HTTP|fetch|network/i.test(err.message);
-    $('ferr').hidden=false;$('ferr').textContent=net
-      ?'സമർപ്പിക്കാനായില്ല — ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.'
-      :/permission|authoriz/i.test(err.message)
+    const m=err.message||'';
+    $('ferr').hidden=false;$('ferr').textContent=
+      !navigator.onLine?'ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല — കണക്ഷൻ ഓണാക്കി വീണ്ടും ശ്രമിക്കുക.'
+      :m==='UNREACHABLE'?'Google Sheet സെർവറുമായി ബന്ധപ്പെടാനായില്ല. ഇന്റർനെറ്റ് ശരിയാണെങ്കിൽ, സംഘാടകർ Apps Script deployment ("Anyone" access, അനുമതി) പരിശോധിക്കണം.'
+      :m==='NOTSAVED'?'സമർപ്പണം സ്ഥിരീകരിക്കാനായില്ല — ഒരു മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.'
+      :/permission|authoriz/i.test(m)
         ?'സെർവർ ക്രമീകരണത്തിൽ പിശക് (Google Drive അനുമതി ഇല്ല). ദയവായി സംഘാടകരെ അറിയിക്കുക.'
         :'സമർപ്പിക്കാനായില്ല — കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക. ('+err.message+')';
   }finally{busy=false;btn.disabled=false;$('submitT').textContent='രജിസ്റ്റർ ചെയ്യുക'}
