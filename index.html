@@ -689,7 +689,7 @@ tbody tr:hover{background:#eef2ff}
 /* =====================================================================
    SETTINGS — paste your Google Apps Script Web App URL below (ends /exec)
    ===================================================================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyeugVqKEqX6xCNSp8rZIZsFrIMwsnjRDeBVruz9KdHf6O8ICWFtOMxQaPjMVUm8onK/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxUk5PEAM-PnR_8gwJq_iqzmAeIaFUQ0B75yHQlz94uqSz9ywdLypJuCK9U1Er5FRWa/exec';
 const SHEET_URL  = 'https://docs.google.com/spreadsheets/d/1IVPMmwbjv4WBQTw9orTXdQ6mXruviJ0fX2W49eyMua0/edit';
 const ADMIN_PIN  = '1258';
 /* ===================================================================== */
@@ -747,7 +747,7 @@ const API={
       await new Promise(r=>setTimeout(r,900));
       if(!LS.get('kstu_demo_open',true))return {ok:false,error:'closed'};
       const rows=LS.get('kstu_demo_rows',[]);const ex=rows.find(r=>r.mobile===d.mobile);
-      if(ex)return {ok:true,duplicate:true,...ex};
+      if(ex)return {ok:false,error:'duplicate',regNo:ex.regNo};
       const regNo='KSD-'+String(rows.length+1).padStart(4,'0');
       const t=new Date(),p=n=>String(n).padStart(2,'0');
       const time=`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours()%12||12)}:${p(t.getMinutes())} ${t.getHours()<12?'AM':'PM'}`;
@@ -918,6 +918,13 @@ $('regForm').addEventListener('submit',async e=>{
     const r=await API.register(d);
     if(!r||!r.ok){
       if(r&&r.error==='closed'){applyStatus(false);toast('രജിസ്ട്രേഷൻ അവസാനിച്ചു',true)}
+      else if(r&&r.error==='duplicate'){
+        const m=`ഈ മൊബൈൽ നമ്പറിൽ നേരത്തെ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്${r.regNo?' ('+r.regNo+')':''}. ഒരു നമ്പറിൽ ഒരു തവണ മാത്രമേ രജിസ്റ്റർ ചെയ്യാൻ കഴിയൂ.`;
+        $('ferr').hidden=false;$('ferr').textContent='⚠ '+m;
+        const f=$('f-mobile');f.classList.add('bad');f.classList.remove('ok');$('h-mobile').textContent='ഈ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണ്';
+        f.querySelector('.inp').classList.remove('shake');void f.offsetWidth;f.querySelector('.inp').classList.add('shake');
+        $('mobile').focus();toast('ഈ നമ്പറിൽ നേരത്തെ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്',true);
+      }
       else throw new Error(r&&r.error||'failed');
     }else{
       const reg={regNo:r.regNo,name:r.name||d.name,school:r.school||d.school,designation:r.designation||d.designation,sub:r.sub||d.sub,mobile:d.mobile,photoUrl:r.photo||'',duplicate:!!r.duplicate};
@@ -927,7 +934,12 @@ $('regForm').addEventListener('submit',async e=>{
       location.hash='#done';showDone(reg);
     }
   }catch(err){
-    $('ferr').hidden=false;$('ferr').textContent='സമർപ്പിക്കാനായില്ല — ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക. ('+err.message+')';
+    const net=err instanceof TypeError||/HTTP|fetch|network/i.test(err.message);
+    $('ferr').hidden=false;$('ferr').textContent=net
+      ?'സമർപ്പിക്കാനായില്ല — ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.'
+      :/permission|authoriz/i.test(err.message)
+        ?'സെർവർ ക്രമീകരണത്തിൽ പിശക് (Google Drive അനുമതി ഇല്ല). ദയവായി സംഘാടകരെ അറിയിക്കുക.'
+        :'സമർപ്പിക്കാനായില്ല — കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക. ('+err.message+')';
   }finally{busy=false;btn.disabled=false;$('submitT').textContent='രജിസ്റ്റർ ചെയ്യുക'}
 });
 
