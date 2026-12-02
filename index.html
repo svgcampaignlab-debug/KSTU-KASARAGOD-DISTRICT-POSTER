@@ -88,7 +88,7 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
 @keyframes scrBack{from{opacity:0;transform:translateX(-26px) rotateY(6deg)}to{opacity:1;transform:none}}
 
 /* ---------- tab bar ---------- */
-.tabs{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 20px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;border-radius:24px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border:1px solid var(--line);box-shadow:0 18px 40px rgba(13,27,69,.18)}
+.tabs{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;border-radius:24px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border:1px solid var(--line);box-shadow:0 18px 40px rgba(13,27,69,.18)}
 .tabs a{--c:var(--blue);position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:18px;text-decoration:none;font-weight:700;font-size:12.5px;color:var(--ink2);transition:.25s}
 .tabs a svg{width:23px;height:23px;transition:transform .25s}
 .tabs a.on{color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 8px 18px color-mix(in srgb,var(--c) 40%,transparent)}
@@ -292,8 +292,7 @@ td a.plink{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font
 .thumb svg{width:28px;height:28px}
 .upbox b{display:block;font-size:17px}.upbox small{color:var(--muted);font-size:14px;font-weight:600}
 .pinfo{display:grid;gap:10px;margin-bottom:20px}
-.pinfo .inp input,.pinfo .inp select{min-height:50px;background:#f2f5fd;border-color:#e3e8f5;cursor:default;opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
-.pinfo .inp .chev{display:none}
+.pinfo .inp input,.pinfo .inp select{min-height:50px}
 .pfrom{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;padding:8px 12px;border-radius:12px;background:#e8f8ee;color:#137a36;font-weight:700;font-size:14px}
 .pfrom svg{width:18px;height:18px;flex:none}
 .dlbtn{width:100%;min-height:58px;font-size:19px}
@@ -394,6 +393,11 @@ tbody tr:hover{background:#eef2ff}
   .subgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:620px){
+  .hero .cta{flex-wrap:nowrap}
+  .hero .cta .btn{flex:1 1 0;min-width:0;padding:10px 10px;font-size:15.5px;white-space:normal;text-align:center;line-height:1.25}
+  .hero .cta .btn:first-child{flex-grow:1.5}
+  .hero .cta .btn:first-child svg{display:none}
+  .hero .cta .btn{font-size:15px;padding:10px 8px}
   .tiles{grid-template-columns:minmax(0,1fr)}
   .tile{min-height:120px}
   .tile .ic3{width:54px;height:54px;top:50%;margin-top:-27px}
@@ -551,6 +555,7 @@ tbody tr:hover{background:#eef2ff}
           <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
           <h3>രജിസ്ട്രേഷൻ അവസാനിച്ചു</h3>
           <p>സമ്മേളന രജിസ്ട്രേഷൻ ഇപ്പോൾ ക്ലോസ് ചെയ്തിരിക്കുന്നു. കൂടുതൽ വിവരങ്ങൾക്ക് ഉപജില്ലാ ഭാരവാഹികളെ ബന്ധപ്പെടുക.</p>
+          <a class="btn pri" href="#poster" style="--c:#ef8a00">പോസ്റ്റർ തയ്യാറാക്കുക</a>
         </div>
       </div>
     </div>
@@ -577,11 +582,11 @@ tbody tr:hover{background:#eef2ff}
 
   <!-- POSTER -->
   <section class="screen" id="s-poster" aria-label="പോസ്റ്റർ">
-    <div class="sh"><div class="t"><span class="num" style="--c:#ef8a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><h2 style="--c:#ef8a00"><span>My Poster</span>ഞാനും പങ്കെടുക്കുന്നു</h2></div><p>രജിസ്ട്രേഷൻ വിവരങ്ങൾ പോസ്റ്ററിൽ ചേർത്തു. ഫോട്ടോ തിരഞ്ഞെടുത്ത് ക്രോപ്പ് ചെയ്ത് ഡൗൺലോഡ് ചെയ്യുക!</p></div>
+    <div class="sh"><div class="t"><span class="num" style="--c:#ef8a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><h2 style="--c:#ef8a00"><span>My Poster</span>ഞാനും പങ്കെടുക്കുന്നു</h2></div><p>ഫോട്ടോ തിരഞ്ഞെടുത്ത് ക്രോപ്പ് ചെയ്യുക, പേര്, സ്കൂൾ, ഉപജില്ല എന്നിവ നൽകുക — ശേഷം ഡൗൺലോഡ് ചെയ്ത് സ്റ്റാറ്റസിൽ ഷെയർ ചെയ്യൂ! രജിസ്റ്റർ ചെയ്തവർക്ക് വിവരങ്ങൾ തനിയെ വരും.</p></div>
     <div class="pmain">
       <div class="stage">
         <div class="frame"><canvas id="cv" aria-label="പോസ്റ്റർ പ്രിവ്യൂ"></canvas></div>
-        <p class="hint2">ഫോട്ടോ ചേർത്താൽ പോസ്റ്റർ തത്സമയം മാറും</p>
+        <p class="hint2">ഫോട്ടോ, പേര്, സ്കൂൾ, ഉപജില്ല എന്നിവ പോസ്റ്ററിൽ തത്സമയം കാണാം</p>
       </div>
       <div class="card ppanel">
         <p class="pstep"><i>1</i>ഫോട്ടോ</p>
@@ -592,11 +597,11 @@ tbody tr:hover{background:#eef2ff}
         </label>
         <div id="recropRow" hidden style="margin:-10px 0 20px"><button class="btn ghost sm" id="recrop" type="button" style="width:100%">✂ ഫോട്ടോ വീണ്ടും ക്രോപ്പ് ചെയ്യുക</button></div>
         <p class="pstep"><i>2</i>വിവരങ്ങൾ</p>
-        <p class="pfrom" id="pfrom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>രജിസ്ട്രേഷനിൽ നിന്ന് തനിയെ ചേർത്തു</p>
+        <p class="pfrom" id="pfrom" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>രജിസ്ട്രേഷനിൽ നിന്ന് തനിയെ ചേർത്തു</p>
         <div class="pinfo">
-          <div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><input id="pName" class="up" type="text" readonly maxlength="50" placeholder="പേര് (ഇംഗ്ലീഷിൽ)" autocapitalize="characters" spellcheck="false" aria-label="പേര്"></div>
-          <div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/></svg><input id="pSchool" class="up" type="text" readonly maxlength="80" placeholder="സ്കൂളിന്റെ പേര് (ഇംഗ്ലീഷിൽ)" autocapitalize="characters" spellcheck="false" aria-label="സ്കൂൾ"></div>
-          <div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><select id="pSub" aria-label="ഉപജില്ല" disabled><option value="" disabled selected>ഉപജില്ല തിരഞ്ഞെടുക്കുക</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><input id="pName" class="up" type="text" maxlength="50" placeholder="പേര് (ഇംഗ്ലീഷിൽ)" autocapitalize="characters" spellcheck="false" aria-label="പേര്"></div>
+          <div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/></svg><input id="pSchool" class="up" type="text" maxlength="80" placeholder="സ്കൂളിന്റെ പേര് (ഇംഗ്ലീഷിൽ)" autocapitalize="characters" spellcheck="false" aria-label="സ്കൂൾ"></div>
+          <div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><select id="pSub" aria-label="ഉപജില്ല"><option value="" disabled selected>ഉപജില്ല തിരഞ്ഞെടുക്കുക</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
         </div>
         <p class="pstep"><i>3</i>ഡൗൺലോഡ്</p>
         <button class="btn yel dlbtn" id="dl" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക</button>
@@ -637,6 +642,7 @@ tbody tr:hover{background:#eef2ff}
   <a href="#home" data-s="home" style="--c:#0b2a8a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>ഹോം</a>
   <a href="#register" data-s="register" style="--c:#1f47c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 10h6M9 14h4"/></svg>രജിസ്റ്റർ</a>
   <a href="#admin" data-s="admin" style="--c:#d7172f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>അഡ്മിൻ</a>
+  <a href="#poster" data-s="poster" style="--c:#ef8a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>പോസ്റ്റർ</a>
 </nav>
 
 <!-- crop modal -->
@@ -792,8 +798,8 @@ function applyStatus(open){
   $('livePillT').textContent=REG_OPEN?'രജിസ്ട്രേഷൻ തുറന്നു':'രജിസ്ട്രേഷൻ അടച്ചു';
   $('regForm').hidden=!REG_OPEN;$('lockCard').hidden=REG_OPEN;
   $('heroCta').innerHTML=REG_OPEN
-    ?`<a class="btn yel" href="#register">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`
-    :`<span class="closedtag">🔒 രജിസ്ട്രേഷൻ അവസാനിച്ചു</span>`;
+    ?`<a class="btn yel" href="#register">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#poster" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>പോസ്റ്റർ</a>`
+    :`<span class="closedtag">🔒 രജിസ്ട്രേഷൻ അവസാനിച്ചു</span><a class="btn yel" href="#poster">പോസ്റ്റർ തയ്യാറാക്കുക</a>`;
   const tg=$('tgl');tg.setAttribute('aria-checked',String(REG_OPEN));
   $('swCard').classList.toggle('off',!REG_OPEN);
   $('swT').textContent=REG_OPEN?'രജിസ്ട്രേഷൻ തുറന്നിരിക്കുന്നു':'രജിസ്ട്രേഷൻ അടച്ചിരിക്കുന്നു';
@@ -818,16 +824,15 @@ document.querySelectorAll('.tile').forEach(t=>{
 });
 
 /* ---------- router ---------- */
-const ORDER=['home','register','done','poster','admin'];let cur='';
+const ORDER=['home','register','done','admin','poster'];let cur='';
 function show(){
   let id=(location.hash||'#home').slice(1);if(!ORDER.includes(id))id='home';
   if(id==='done'&&!window.__lastReg){location.replace('#home');return}
-  if(id==='poster'&&!(window.__lastReg||LS.get('kstu_reg',null))){location.replace('#register');return}
   if(id!=='done')stopRedirect();
   if(id!=='poster'&&!$('crop').hidden)$('crop').hidden=true;
   const back=cur&&ORDER.indexOf(id)<ORDER.indexOf(cur);
   document.querySelectorAll('.screen').forEach(s=>{const on=s.id==='s-'+id;s.classList.toggle('on',on);s.classList.toggle('backward',on&&back)});
-  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.s===id||((id==='done'||id==='poster')&&a.dataset.s==='register')));
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.s===id||(id==='done'&&a.dataset.s==='register')));
   $('backBtn').hidden=id==='home';
   cur=id;window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
   if(id==='poster')enterPoster();
