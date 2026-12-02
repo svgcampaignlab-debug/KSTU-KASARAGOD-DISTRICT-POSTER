@@ -172,7 +172,7 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* ---------- REGISTER ---------- */
-.regwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:start}
+.regwrap{max-width:760px;margin:0 auto}
 .side{position:sticky;top:calc(var(--topH) + 20px);padding:26px;border-radius:26px;color:#fff;background:radial-gradient(120% 120% at 0 0,#2348c9,#0b2a8a 55%,#061650);overflow:hidden;box-shadow:var(--sh2);isolation:isolate}
 .side::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.4px) 0 0/18px 18px}
 .side h3{margin:0;font-size:26px;line-height:1.2;color:var(--yel)}
@@ -485,19 +485,6 @@ tbody tr:hover{background:#eef2ff}
   <section class="screen" id="s-register" aria-label="രജിസ്ട്രേഷൻ">
     <div class="sh"><div class="t"><span class="num" style="--c:#1f47c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 10h6M9 14h4"/></svg></span><h2 style="--c:#1f47c8"><span>Registration</span>രജിസ്ട്രേഷൻ ഫോം</h2></div><p>എല്ലാ വിവരങ്ങളും ഇംഗ്ലീഷിൽ നൽകുക — അക്ഷരങ്ങൾ തനിയെ CAPITAL ആകും.</p></div>
     <div class="regwrap">
-      <aside class="side">
-        <h3>ഞാനും പങ്കെടുക്കുന്നു!</h3>
-        <p>രജിസ്റ്റർ ചെയ്താൽ ഉടൻ നിങ്ങളുടെ പേരോടു കൂടിയ പോസ്റ്റർ തയ്യാറാക്കാം.</p>
-        <ol class="steps" id="steps">
-          <li data-k="name"><i>1</i>മുഴുവൻ പേര്</li>
-          <li data-k="school"><i>2</i>സ്കൂളിന്റെ പേര്</li>
-          <li data-k="desig"><i>3</i>തസ്തിക</li>
-          <li data-k="sub"><i>4</i>ഉപജില്ല</li>
-          <li data-k="mobile"><i>5</i>മൊബൈൽ നമ്പർ</li>
-          <li data-k="photo"><i>6</i>ഫോട്ടോ</li>
-        </ol>
-        <div class="mini"><img id="sidePoster" alt=""></div>
-      </aside>
       <div>
         <form class="card form" id="regForm" novalidate autocomplete="off">
           <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
@@ -690,7 +677,7 @@ tbody tr:hover{background:#eef2ff}
 /* =====================================================================
    SETTINGS — paste your Google Apps Script Web App URL below (ends /exec)
    ===================================================================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrc8tD0kSIf288qWazJPW7sJ1UP4Rj_V9fr6-erHjsEpKYkaeHrnrKks-qlbdOCAI6/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKvy8Ruz1MQuJS86N-X4bW5dStaxFyIXZUuoPsxNMLd9-wcaVrzXnPIymEG2YFRuJX/exec';
 const SHEET_URL  = 'https://docs.google.com/spreadsheets/d/1IVPMmwbjv4WBQTw9orTXdQ6mXruviJ0fX2W49eyMua0/edit';
 const ADMIN_PIN  = '1258';
 /* ===================================================================== */
@@ -821,7 +808,7 @@ function tick(){
   $('cdD').textContent=Math.floor(d/864e5);$('cdH').textContent=p(Math.floor(d/36e5)%24);$('cdM').textContent=p(Math.floor(d/6e4)%60);$('cdS').textContent=p(Math.floor(d/1e3)%60);
 }
 tick();setInterval(tick,1000);
-$('heroPoster').src=BG;$('sidePoster').src=BG;
+$('heroPoster').src=BG;
 
 /* ---------- 3D tile tilt ---------- */
 document.querySelectorAll('.tile').forEach(t=>{
@@ -907,7 +894,7 @@ function validate(showAll){
 }
 function updateProgress(){
   const keys=['name','school','desig','sub','mobile','photo'];let n=0;
-  keys.forEach(k=>{const good=!CHECKS[k]()&&(k!=='desig'||!CHECKS.other());if(good)n++;document.querySelector(`#steps li[data-k="${k}"]`).classList.toggle('ok',good)});
+  keys.forEach(k=>{const good=!CHECKS[k]()&&(k!=='desig'||!CHECKS.other());if(good)n++;});
   $('progBar').style.width=(n/keys.length*100)+'%';
 }
 ['name','school','other','mobile'].forEach(k=>{$(k).addEventListener('input',()=>validate(false));$(k).addEventListener('blur',()=>{touched.add(k);validate(false)})});
